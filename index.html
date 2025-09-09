@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World HTML Project</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+       // variable declarations
+        dayOfWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        monthOfYear = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        today = new Date("08/15/2024");
+        firstDayofMonth = (new Date(today.getFullYear(), today.getMonth(), 1)).getDay();
+        daysInMonth = 32 - (new Date(today.getFullYear(), today.getMonth(), 32)).getDate();
+
+        ce = 1;
+        s = "<table>"
+        for (row = 0 ; row < 6 ; row++) {
+            s += "<tr>";
+            for (col = 0 ; col < 7 ; col++) {
+                if (row == 0) {
+                    s += "<th>" + dayOfWeek[col] + "</th>"
+                } else {
+                    // ensure starting on correct day of week
+                    if ((row == 1 && col < firstDayofMonth) || ce > daysInMonth) {
+                        s += "<td></td>";
+                    } else {
+                        s += "<td>" + (ce++) + "</td>";  
+                    }   
+                }
+            }
+            s += "</tr>\n";
+        }
+        document.write(s);        
+    </script>
+</head>
+<body>
+    <h1>Hello, World!</h1>
+    <script src="main.js"></script>
+</body>
+</html>
